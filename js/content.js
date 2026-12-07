@@ -153,7 +153,7 @@ window.PORTFOLIO = {
       "Led multi-site launches delivering $1.45M/yr in savings",
       "Built an AI support agent and internal analytics tools"
     ]},
-    { role: "Process Engineer Intern", org: "Tesla · Chicago, IL", dates: "Aug 2024 – May 2025", points: [
+    { role: "Intern", org: "Tesla · Chicago, IL", dates: "Aug 2024 – May 2025", points: [
       "Led a rollout to 8+ sites with 98.7% day-one compliance"
     ]},
     { role: "Consultant Specialist", org: "Birlasoft · India", dates: "Jan 2023 – Jul 2023", points: [
