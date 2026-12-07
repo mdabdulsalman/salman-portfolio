@@ -17,14 +17,34 @@ window.PORTFOLIO = {
       github: "https://github.com/mdabdulsalman",
       medium: ""
     },
-    status: "Open to Product Manager roles"
+    status: "Open to Product Manager roles",
+
+    // Hero (new design)
+    roles: ["Product Manager", "Technical PM", "AI & Automation", "Enterprise Software"],
+    headline: ["From messy workflows", "to shipped products."],
+    facts: [
+      { k: "Role", v: "Product Manager" },
+      { k: "Companies", v: "Tesla · Schneider Electric · Birlasoft" },
+      { k: "Focus", v: "AI agents · Automation · Enterprise platforms" },
+      { k: "Education", v: "M.S., Texas A&M (4.0)" },
+      { k: "Location", v: "Seattle, WA" }
+    ]
   },
 
-  credentials: [
-    { name: "Tesla", label: "Product Management" },
-    { name: "Texas A&M University", label: "M.S. Industrial Engineering · 4.0 GPA" },
-    { name: "Schneider Electric", label: "Product Analyst" },
-    { name: "Birlasoft", label: "Consultant Specialist" }
+  // "How the work moves" — numbered steps
+  steps: [
+    { title: "Discovery", body: "Talk to the people doing the work, read the data, and find the real problem." },
+    { title: "Requirements", body: "Specs, rules and edge cases that engineers can build from." },
+    { title: "Prioritization", body: "Rank the backlog by impact and effort, with the evidence attached." },
+    { title: "Testing & release", body: "Acceptance testing gates every release. Go-live waits until it passes." },
+    { title: "Launch & adoption", body: "Dry runs, training and onsite support until the feature actually sticks." }
+  ],
+
+  // "Clear on who owns what"
+  owners: [
+    { who: "I own", items: ["The problem and why it matters", "Requirements and acceptance criteria", "Backlog priority", "Testing sign-off", "Launch and adoption"] },
+    { who: "With design", items: ["User flows", "Screens and labels", "Usability checks with real users"] },
+    { who: "With engineering", items: ["System design and integrations", "Data and APIs", "Defect triage and fixes"] }
   ],
 
   impact: [
@@ -57,6 +77,12 @@ window.PORTFOLIO = {
       summary: "Designed and built an AI workflow that reads support chats, diagnoses the issue, and resolves routine problems automatically.",
       headlineMetric: { value: "60–70%", label: "of recurring issue types handled automatically" },
       role: "Product owner and builder",
+      kind: "AI automation",
+      subtitle: "Taking routine support work off people's plates.",
+      compare: { title: "Recurring issue types needing manual lookup", before: { label: "Before", value: "All", n: 100 }, after: { label: "After, estimated", value: "30–40%", n: 35, estimated: true } },
+      collaborators: "Support team · Engineering",
+      skills: ["AI agents", "Python", "SQL", "APIs", "Guardrails", "Rollout"],
+      takeaway: "Let AI handle the routine, and keep a person in the loop for everything new.",
       tldr: "Recurring support tickets each needed someone to look them up and fix them by hand. I built an AI agent that classifies each request and either fixes it, replies with instructions, or escalates to a person.",
       sections: [
         { heading: "What I did", list: [
@@ -80,6 +106,12 @@ window.PORTFOLIO = {
       summary: "Helped define and test a feature that plans shipments before work starts, then led its launch at three sites.",
       headlineMetric: { value: "2×", label: "items per shipment after launch" },
       role: "Requirements, testing and launch lead",
+      kind: "Launch",
+      subtitle: "Planning the shipment before the work starts.",
+      compare: { title: "Items per shipment, relative", before: { label: "Before", value: "1×", n: 1 }, after: { label: "After launch", value: "2×", n: 2 } },
+      collaborators: "Engineering · Operations · Transportation",
+      skills: ["Requirements", "Integrations", "Edge-case testing", "Launch planning", "Rollback plans"],
+      takeaway: "A launch isn't done at go-live. It's done when the floor runs better than before.",
       tldr: "Work was planned in the wrong order, so shipments left fragmented. I worked with engineering on requirements, caught defects in testing, and led a staged launch with a rollback plan.",
       sections: [
         { heading: "What I did", list: [
@@ -103,6 +135,12 @@ window.PORTFOLIO = {
       summary: "Owned the software integration that lets scanning robots replace manual counts, and used data to find a quick win that nearly doubles coverage.",
       headlineMetric: { value: "~2×", label: "coverage from one data-driven quick win" },
       role: "Integration owner",
+      kind: "Robotics integration",
+      subtitle: "Making software trust what the robots see.",
+      compare: { title: "Count coverage, relative", before: { label: "Before", value: "1×", n: 1 }, after: { label: "After quick win, projected", value: "~2×", n: 1.95, estimated: true } },
+      collaborators: "Robotics vendor · Engineering · Inventory teams",
+      skills: ["Integrations", "Business case", "SQL analysis", "Rollout"],
+      takeaway: "Before buying more automation, check the configuration you already have.",
       tldr: "Robots only save labor if the software trusts their scans. I owned the integration and the business case, and an analysis showed most of the gap came from configuration, not the robots.",
       sections: [
         { heading: "What I did", list: [
@@ -126,6 +164,12 @@ window.PORTFOLIO = {
       summary: "Led a network rollout of system-directed rules, and traced early failures to a data problem.",
       headlineMetric: { value: "98.7%", label: "day-one compliance at launch" },
       role: "Requirements, testing and rollout",
+      kind: "Rules engine",
+      subtitle: "Fixing the data the software depends on.",
+      compare: { title: "Rule pass rate", before: { label: "Early runs", value: "40%", n: 40 }, after: { label: "Day one at launch", value: "98.7%", n: 98.7 } },
+      collaborators: "Engineering · Operations · Suppliers",
+      skills: ["Root-cause analysis", "SQL", "Requirements", "Training", "Rollout"],
+      takeaway: "Rules engines are only as good as the data underneath them.",
       tldr: "Early runs failed often. Instead of treating it as a software bug, I traced the failures to bad source data and started a program to fix it.",
       sections: [
         { heading: "What I did", list: [

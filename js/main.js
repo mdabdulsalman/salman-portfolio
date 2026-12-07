@@ -23,53 +23,79 @@
   // ---- home page ----
   const p = P.person;
   document.title = `${p.name} · ${p.title}`;
-  set("status", `<span class="dot"></span>${esc(p.status)}`);
-  set("heroName", esc(p.name));
-  set("heroTitle", esc(p.title));
+  set("roles", (p.roles || [p.title]).map(esc).join(' <span class="sep">|</span> '));
+  set("headline", (p.headline || [p.name]).map((l, i) => `<span class="${i ? "accent-line" : ""}">${esc(l)}</span>`).join("<br />"));
   set("tagline", esc(p.tagline));
-  set("location", esc(p.location));
-  // Resume buttons: use the PDF if set, otherwise fall back to LinkedIn.
-  ["navResume", "heroResume"].forEach((id) => {
-    const el = $(id); if (!el) return;
-    if (p.resume) el.href = p.resume;
-    else if (p.links.linkedin) { el.href = p.links.linkedin; el.textContent = id === "navResume" ? "LinkedIn" : "View LinkedIn"; }
-    else el.remove();
-  });
-  set("heroPhoto", p.photo
-    ? `<img src="${esc(p.photo)}" alt="Photo of ${esc(p.name)}" />`
-    : `<div class="avatar">${esc(p.initials)}</div>`);
-
-  set("creds", P.credentials.map((c) => `
-    <div class="cred">
-      <div class="cred-mark">${esc(c.name.charAt(0))}</div>
-      <div><strong>${esc(c.name)}</strong><span>${esc(c.label)}</span></div>
-    </div>`).join(""));
+  set("facts", `
+    <div class="pill"><span class="dot"></span>${esc(p.status)}</div>
+    ${(p.facts || []).map((f) => `<div class="fact"><span>${esc(f.k)}</span><strong>${esc(f.v)}</strong></div>`).join("")}`);
+  const li = $("heroLinkedin");
+  if (li) { if (p.links.linkedin) li.href = p.links.linkedin; else li.remove(); }
+  // Resume buttons: PDF if set. Without one, hero hides it and nav falls back to LinkedIn.
+  const hr = $("heroResume");
+  if (hr) { if (p.resume) hr.href = p.resume; else hr.remove(); }
+  const nr = $("navResume");
+  if (nr) {
+    if (p.resume) nr.href = p.resume;
+    else if (p.links.linkedin) { nr.href = p.links.linkedin; nr.textContent = "LinkedIn"; }
+    else nr.remove();
+  }
 
   set("impact", P.impact.map((m) => `
     <div class="stat"><div class="stat-val">${esc(m.value)}</div><div class="stat-label">${esc(m.label)}</div></div>`).join(""));
 
-  set("cases", P.caseStudies.map((c, i) => `
-    <a class="case-card" href="case-study.html?id=${encodeURIComponent(c.id)}">
-      <div class="case-num">0${i + 1}</div>
-      <div class="case-body">
-        <div class="case-meta">${esc(c.company)} · ${esc(c.year)} · <em>${esc(c.type)}</em></div>
-        <h3>${esc(c.title)}</h3>
-        <p>${esc(c.summary)}</p>
-        <div class="tags">${tags(c.tags)}</div>
-      </div>
-      <div class="case-metric">
-        <div class="stat-val">${esc(c.headlineMetric.value)}</div>
-        <div class="stat-label">${esc(c.headlineMetric.label)}</div>
-        <span class="read">Read case study →</span>
-      </div>
-    </a>`).join(""));
+  // How the work moves
+  set("steps", (P.steps || []).map((s, i) => `
+    <div class="step"><span class="step-n">0${i + 1}</span><h4>${esc(s.title)}</h4><p>${esc(s.body)}</p></div>`).join(""));
 
-  set("timeline", P.experience.map((e) => `
-    <div class="tl-item">
-      <div class="tl-dates">${esc(e.dates)}</div>
-      <h4>${esc(e.role)}</h4>
-      <div class="muted">${esc(e.org)}</div>
-      <ul>${e.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+  // Inline case studies with a before/after bar drawn to scale
+  const bar = (row, max, cls) => `
+    <div class="cmp-row">
+      <div class="cmp-label"><span>${esc(row.label)}</span><strong>${esc(row.value)}</strong></div>
+      <div class="cmp-track"><div class="cmp-fill ${cls}${row.estimated ? " est" : ""}" style="width:${Math.max(3, (row.n / max) * 100).toFixed(1)}%"></div></div>
+    </div>`;
+  const list = (s) => (s && s.list ? `<ul>${s.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "");
+  set("cases", P.caseStudies.map((c) => {
+    const cmp = c.compare, max = cmp ? Math.max(cmp.before.n, cmp.after.n) : 1;
+    const did = c.sections.find((s) => /did/i.test(s.heading)), imp = c.sections.find((s) => /impact/i.test(s.heading));
+    return `
+    <article class="case" id="case-${esc(c.id)}">
+      <p class="eyebrow">Case study · ${esc(c.kind || c.tags[0])}</p>
+      <h3 class="case-title">${esc(c.title)}</h3>
+      <p class="case-sub">${esc(c.subtitle || c.summary)}</p>
+      ${cmp ? `<div class="compare">
+        <p class="cmp-title">${esc(cmp.title)}, drawn to scale</p>
+        ${bar(cmp.before, max, "before")}${bar(cmp.after, max, "after")}
+        <div class="cmp-foot"><strong>${esc(c.headlineMetric.value)}</strong><span>${esc(c.headlineMetric.label)}</span></div>
+      </div>` : ""}
+      <p class="case-tldr">${esc(c.tldr)}</p>
+      <div class="case-cols">
+        <div><p class="label">What I did</p>${list(did)}</div>
+        <div><p class="label">Impact</p>${list(imp)}</div>
+      </div>
+      <div class="scope">
+        <div><span>Role</span><strong>${esc(c.role)}</strong></div>
+        ${c.collaborators ? `<div><span>Worked with</span><strong>${esc(c.collaborators)}</strong></div>` : ""}
+        <div><span>When</span><strong>${esc(c.company)} · ${esc(c.year)}</strong></div>
+      </div>
+      ${c.skills ? `<p class="label">PM skills in this project</p><div class="chips">${c.skills.map((s) => `<span class="chip">${esc(s)}</span>`).join("")}</div>` : ""}
+      ${c.takeaway ? `<div class="takeaway"><span>The takeaway</span><p>${esc(c.takeaway)}</p></div>` : ""}
+    </article>`;
+  }).join(""));
+
+  // Who owns what
+  set("owners", (P.owners || []).map((o, i) => `
+    <div class="owner${i === 0 ? " mine" : ""}"><p class="label">${esc(o.who)}</p><ul>${o.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join(""));
+
+  // Journey
+  set("timeline", P.experience.map((e, i) => `
+    <div class="j-item${i === 0 ? " now" : ""}">
+      <div class="j-dates">${esc(e.dates)}</div>
+      <div class="j-card">
+        <h4>${esc(e.role)}</h4>
+        <div class="muted small">${esc(e.org)}</div>
+        <ul>${e.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div>
     </div>`).join(""));
 
   set("education", P.education.map((e) => `
@@ -105,7 +131,7 @@
 
   // reveal on scroll
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in")), { threshold: 0.1 });
-  document.querySelectorAll(".section, .impact, .creds").forEach((el) => { el.classList.add("reveal"); io.observe(el); });
+  document.querySelectorAll(".section, .impact").forEach((el) => { el.classList.add("reveal"); io.observe(el); });
 
   function renderCase() {
     const id = new URLSearchParams(location.search).get("id");
