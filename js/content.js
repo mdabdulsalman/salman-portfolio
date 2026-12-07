@@ -120,10 +120,10 @@ window.PORTFOLIO = {
       id: "rules-engine-rollout",
       title: "Rolling out a rules engine, and fixing the data under it",
       company: "Tesla",
-      type: "Professional · as an intern",
+      type: "Professional",
       year: "2024–25",
       tags: ["Rules engine", "Root cause", "Rollout"],
-      summary: "As an intern, led a network rollout of system-directed rules, and traced early failures to a data problem.",
+      summary: "Led a network rollout of system-directed rules, and traced early failures to a data problem.",
       headlineMetric: { value: "98.7%", label: "day-one compliance at launch" },
       role: "Requirements, testing and rollout",
       tldr: "Early runs failed often. Instead of treating it as a software bug, I traced the failures to bad source data and started a program to fix it.",
@@ -178,6 +178,6 @@ window.PORTFOLIO = {
   },
 
   testimonials: [
-    { quote: "Single-handedly drove the network-wide rollout", context: "as an intern", name: "Nischal Sai", role: "Tesla" }
+    { quote: "Single-handedly drove the network-wide rollout", name: "Nischal Sai", role: "Tesla" }
   ]
 };
