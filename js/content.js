@@ -26,7 +26,6 @@ window.PORTFOLIO = {
       { k: "Role", v: "Product Manager" },
       { k: "Companies", v: "Tesla · Schneider Electric · Birlasoft" },
       { k: "Focus", v: "AI agents · Automation · Enterprise platforms" },
-      { k: "Education", v: "M.S., Texas A&M (4.0)" },
       { k: "Location", v: "Seattle, WA" }
     ]
   },
@@ -56,8 +55,7 @@ window.PORTFOLIO = {
 
   about: [
     "I'm a product manager who works where software meets real-world operations. I write requirements, own the backlog, gate releases through testing, and stay through the launch until the feature actually works for the people using it.",
-    "I'm hands-on: I write SQL and Python, build internal tools and prototype AI agents, so I can find the root cause in the data before I write the spec.",
-    "I hold a Master's in Industrial Engineering (4.0) from Texas A&M. Before that I shipped enterprise and mobile products at Schneider Electric and Birlasoft."
+    "I'm hands-on: I write SQL and Python, build internal tools and prototype AI agents, so I can find the root cause in the data before I write the spec."
   ],
 
   principles: [
