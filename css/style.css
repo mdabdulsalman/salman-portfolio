@@ -64,7 +64,7 @@ p { margin: 0 0 1em; }
 .cta-row.center { justify-content: center; }
 
 /* HERO */
-.hero { padding-top: 88px; padding-bottom: 64px; }
+.hero { padding-top: 44px; padding-bottom: 32px; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: center; }
 .hero-side { position: relative; }
 .kicker { font: 500 .8rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 22px; }
@@ -90,7 +90,7 @@ p { margin: 0 0 1em; }
 .stat-label { font-size: .88rem; color: var(--muted); }
 
 /* SECTIONS */
-.section { padding: 96px 24px 24px; }
+.section { padding: 48px 24px 12px; }
 .section-head { margin-bottom: 36px; max-width: 640px; }
 .sub { font-size: 1.2rem; margin: 0 0 12px; }
 
