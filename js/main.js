@@ -24,7 +24,7 @@
   const p = P.person;
   document.title = `${p.name} · ${p.title}`;
   set("roles", (p.roles || [p.title]).map(esc).join(' <span class="sep">|</span> '));
-  set("headline", (p.headline || [p.name]).map((l, i) => `<span class="${i ? "accent-line" : ""}">${esc(l)}</span>`).join("<br />"));
+  set("headline", (p.headline || [p.name]).map((l, i) => `<span class="${i ? "accent-line" : ""}">${esc(l)}</span>`).join(" "));
   set("tagline", esc(p.tagline));
   set("facts", `
     <div class="pill"><span class="dot"></span>${esc(p.status)}</div>
