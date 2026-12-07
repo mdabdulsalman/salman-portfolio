@@ -168,7 +168,6 @@ window.PORTFOLIO = {
   education: [
     { degree: "M.S. Industrial Engineering / Management", school: "Texas A&M University", dates: "2025", note: "GPA 4.0 / 4.0" },
     { degree: "B.Tech Mechanical Engineering", school: "Manipal University", dates: "2020", note: "" },
-    { degree: "Certifications", school: "Lean Six Sigma Green Belt · Google Project Management", dates: "", note: "" }
   ],
 
   skills: {
