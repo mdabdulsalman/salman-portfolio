@@ -176,7 +176,6 @@ p { margin: 0 0 1em; }
 .j-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
 .j-card h4 { font-size: 1.1rem; }
 .j-card ul { margin-top: 10px; }
-.edu { margin-bottom: 18px; }
 .skill-group { margin-bottom: 14px; }
 .skill-k { font-size: .8rem; font-weight: 600; margin-bottom: 6px; }
 

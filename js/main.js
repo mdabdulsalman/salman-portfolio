@@ -115,9 +115,6 @@
       </div>
     </div>`).join(""));
 
-  set("education", P.education.map((e) => `
-    <div class="edu"><strong>${esc(e.degree)}</strong><div>${esc(e.school)} · <span class="muted">${esc(e.dates)}</span></div>${e.note ? `<div class="muted small">${esc(e.note)}</div>` : ""}</div>`).join(""));
-
   set("skills", Object.entries(P.skills).map(([k, v]) => `
     <div class="skill-group"><div class="skill-k">${esc(k)}</div><div class="tags">${tags(v)}</div></div>`).join(""));
 

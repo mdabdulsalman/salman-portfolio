@@ -211,11 +211,6 @@ window.PORTFOLIO = {
     ]}
   ],
 
-  education: [
-    { degree: "M.S. Industrial Engineering / Management", school: "Texas A&M University", dates: "2025", note: "GPA 4.0 / 4.0" },
-    { degree: "B.Tech Mechanical Engineering", school: "Manipal University", dates: "2020", note: "" },
-  ],
-
   skills: {
     "Product": ["Requirements", "Prioritization", "Testing & release", "Business cases", "Launch planning", "User discovery"],
     "Data & build": ["SQL", "Python", "AI agents", "LLM prototyping", "APIs & integrations", "Dashboards"],
