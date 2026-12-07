@@ -44,10 +44,6 @@
   set("impact", P.impact.map((m) => `
     <div class="stat"><div class="stat-val">${esc(m.value)}</div><div class="stat-label">${esc(m.label)}</div></div>`).join(""));
 
-  // How the work moves
-  set("steps", (P.steps || []).map((s, i) => `
-    <div class="step"><span class="step-n">0${i + 1}</span><h4>${esc(s.title)}</h4><p>${esc(s.body)}</p></div>`).join(""));
-
   // Case studies: tabs on top, one case shown at a time
   const bar = (row, max, cls) => `
     <div class="cmp-row">
@@ -99,10 +95,6 @@
     document.querySelectorAll(".case-tab").forEach((t) => { t.classList.toggle("active", t === tab); t.setAttribute("aria-selected", t === tab); });
     document.querySelectorAll(".case").forEach((a) => { a.hidden = a.id !== "case-" + tab.dataset.case; });
   }));
-
-  // Who owns what
-  set("owners", (P.owners || []).map((o, i) => `
-    <div class="owner${i === 0 ? " mine" : ""}"><p class="label">${esc(o.who)}</p><ul>${o.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join(""));
 
   // Journey
   set("timeline", P.experience.map((e, i) => `

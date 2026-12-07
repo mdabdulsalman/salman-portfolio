@@ -97,14 +97,6 @@ p { margin: 0 0 1em; }
 /* shared small label */
 .label { font: 500 .72rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
 
-/* HOW THE WORK MOVES */
-.steps { display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid var(--line); border-radius: 20px; background: var(--surface); overflow: hidden; }
-.step { padding: 24px 22px; border-right: 1px solid var(--line); }
-.step:last-child { border-right: 0; }
-.step-n { font: 500 .8rem var(--mono); color: var(--accent); }
-.step h4 { font-size: 1.1rem; margin: 10px 0 6px; }
-.step p { color: var(--muted); font-size: .9rem; margin: 0; }
-
 /* INLINE CASE STUDIES */
 .section-head.split { max-width: none; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
 .section-head.split > p { margin: 0 0 8px; }
@@ -143,8 +135,8 @@ p { margin: 0 0 1em; }
 .cmp-big span { font-size: .88rem; margin-top: 8px; }
 .case-tldr { font-size: 1.05rem; }
 .case-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 8px 0 24px; }
-.case-cols ul, .owner ul, .j-card ul { margin: 0; padding-left: 18px; color: var(--muted); }
-.case-cols li, .owner li { margin-bottom: 6px; }
+.case-cols ul, .j-card ul { margin: 0; padding-left: 18px; color: var(--muted); }
+.case-cols li { margin-bottom: 6px; }
 .scope { border: 1px solid var(--line); border-radius: 16px; background: var(--bg); }
 .scope div { padding: 16px 20px; border-bottom: 1px solid var(--line); }
 .scope div:last-child { border-bottom: 0; }
@@ -158,12 +150,6 @@ p { margin: 0 0 1em; }
 
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag { font-size: .75rem; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 500; }
-
-/* WHO OWNS WHAT */
-.owners { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.owner { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
-.owner.mine { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
-.owner.mine .label { color: var(--accent); }
 
 /* JOURNEY */
 .two-col { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; }
@@ -238,12 +224,9 @@ p { margin: 0 0 1em; }
   .impact { grid-template-columns: repeat(2, 1fr); }
   .stat:nth-child(2) { border-right: 0; }
   .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-  .grid3, .owners, .case-cols, .case-top, .compare { grid-template-columns: 1fr; }
+  .grid3, .case-cols, .case-top, .compare { grid-template-columns: 1fr; }
   .case-tabs { grid-template-columns: 1fr 1fr; }
   .cmp-big { border-left: 0; border-top: 1px solid var(--line); }
-  .steps { grid-template-columns: 1fr; }
-  .step { border-right: 0; border-bottom: 1px solid var(--line); }
-  .step:last-child { border-bottom: 0; }
   .case { padding: 24px; }
   .fact { flex-direction: column; gap: 4px; }
   .fact strong { text-align: left; }

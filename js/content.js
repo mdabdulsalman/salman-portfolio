@@ -30,22 +30,6 @@ window.PORTFOLIO = {
     ]
   },
 
-  // "How the work moves" — numbered steps
-  steps: [
-    { title: "Discovery", body: "Talk to the people doing the work, read the data, and find the real problem." },
-    { title: "Requirements", body: "Specs, rules and edge cases that engineers can build from." },
-    { title: "Prioritization", body: "Rank the backlog by impact and effort, with the evidence attached." },
-    { title: "Testing & release", body: "Acceptance testing gates every release. Go-live waits until it passes." },
-    { title: "Launch & adoption", body: "Dry runs, training and onsite support until the feature actually sticks." }
-  ],
-
-  // "Clear on who owns what"
-  owners: [
-    { who: "I own", items: ["The problem and why it matters", "Requirements and acceptance criteria", "Backlog priority", "Testing sign-off", "Launch and adoption"] },
-    { who: "With design", items: ["User flows", "Screens and labels", "Usability checks with real users"] },
-    { who: "With engineering", items: ["System design and integrations", "Data and APIs", "Defect triage and fixes"] }
-  ],
-
   impact: [
     { value: "$1.45M", label: "Annual savings from launches I led" },
     { value: "8+", label: "Sites launched with new software features" },
