@@ -78,6 +78,7 @@ window.PORTFOLIO = {
       headlineMetric: { value: "60–70%", label: "of recurring issue types handled automatically" },
       role: "Product owner and builder",
       kind: "AI automation",
+      tabTitle: "AI support agent",
       subtitle: "Taking routine support work off people's plates.",
       compare: { title: "Recurring issue types needing manual lookup", before: { label: "Before", value: "All", n: 100 }, after: { label: "After, estimated", value: "30–40%", n: 35, estimated: true } },
       collaborators: "Support team · Engineering",
@@ -107,6 +108,7 @@ window.PORTFOLIO = {
       headlineMetric: { value: "2×", label: "items per shipment after launch" },
       role: "Requirements, testing and launch lead",
       kind: "Launch",
+      tabTitle: "Shipment planning",
       subtitle: "Planning the shipment before the work starts.",
       compare: { title: "Items per shipment, relative", before: { label: "Before", value: "1×", n: 1 }, after: { label: "After launch", value: "2×", n: 2 } },
       collaborators: "Engineering · Operations · Transportation",
@@ -136,6 +138,7 @@ window.PORTFOLIO = {
       headlineMetric: { value: "~2×", label: "coverage from one data-driven quick win" },
       role: "Integration owner",
       kind: "Robotics integration",
+      tabTitle: "Robot inventory counts",
       subtitle: "Making software trust what the robots see.",
       compare: { title: "Count coverage, relative", before: { label: "Before", value: "1×", n: 1 }, after: { label: "After quick win, projected", value: "~2×", n: 1.95, estimated: true } },
       collaborators: "Robotics vendor · Engineering · Inventory teams",
@@ -165,6 +168,7 @@ window.PORTFOLIO = {
       headlineMetric: { value: "98.7%", label: "day-one compliance at launch" },
       role: "Requirements, testing and rollout",
       kind: "Rules engine",
+      tabTitle: "Rules engine rollout",
       subtitle: "Fixing the data the software depends on.",
       compare: { title: "Rule pass rate", before: { label: "Early runs", value: "40%", n: 40 }, after: { label: "Day one at launch", value: "98.7%", n: 98.7 } },
       collaborators: "Engineering · Operations · Suppliers",
@@ -221,6 +225,12 @@ window.PORTFOLIO = {
   },
 
   testimonials: [
-    { quote: "Single-handedly drove the network-wide rollout", name: "Nischal Sai", role: "Tesla" }
+    // From the Recognition list in the master resume. Only Nischal's is a verbatim quote;
+    // the rest are summaries, so they show without quotation marks.
+    { quote: "Single-handedly drove the network-wide rollout", name: "Nischal Sai", role: "Tesla · Nov 2025" },
+    { text: "Launched a new shipment-planning flow at a site without hurting its operating KPIs.", name: "Jacob Fowler", role: "Tesla · Dec 2025" },
+    { text: "Thanked as a key partner on several major e-commerce improvement projects, from scoping to rollout.", name: "Younes Bensouda", role: "Tesla · Nov 2025" },
+    { text: "Recognized for flagging a critical failure during a new launch and rallying the team to resolve it.", name: "Sumit Arora", role: "Tesla · Jun 2026" },
+    { text: "Named Best Engineer of the Year.", name: "Award", role: "Schneider Electric" }
   ]
 };

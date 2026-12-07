@@ -48,40 +48,57 @@
   set("steps", (P.steps || []).map((s, i) => `
     <div class="step"><span class="step-n">0${i + 1}</span><h4>${esc(s.title)}</h4><p>${esc(s.body)}</p></div>`).join(""));
 
-  // Inline case studies with a before/after bar drawn to scale
+  // Case studies: tabs on top, one case shown at a time
   const bar = (row, max, cls) => `
     <div class="cmp-row">
-      <div class="cmp-label"><span>${esc(row.label)}</span><strong>${esc(row.value)}</strong></div>
-      <div class="cmp-track"><div class="cmp-fill ${cls}${row.estimated ? " est" : ""}" style="width:${Math.max(3, (row.n / max) * 100).toFixed(1)}%"></div></div>
+      <span class="cmp-l">${esc(row.label)}</span>
+      <div class="cmp-track"><div class="cmp-fill ${cls}${row.estimated ? " est" : ""}" style="width:${Math.max(4, (row.n / max) * 100).toFixed(1)}%"></div></div>
+      <strong class="cmp-v">${esc(row.value)}</strong>
     </div>`;
   const list = (s) => (s && s.list ? `<ul>${s.list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "");
-  set("cases", P.caseStudies.map((c) => {
+  set("caseTabs", P.caseStudies.map((c, i) => `
+    <button class="case-tab${i === 0 ? " active" : ""}" role="tab" aria-selected="${i === 0}" data-case="${esc(c.id)}">
+      <span class="eyebrow">${esc(c.kind || c.tags[0])}</span>
+      <strong>${esc(c.tabTitle || c.title)}</strong>
+      <span class="tab-sub">${esc(c.subtitle || "")}</span>
+    </button>`).join(""));
+  set("cases", P.caseStudies.map((c, i) => {
     const cmp = c.compare, max = cmp ? Math.max(cmp.before.n, cmp.after.n) : 1;
     const did = c.sections.find((s) => /did/i.test(s.heading)), imp = c.sections.find((s) => /impact/i.test(s.heading));
     return `
-    <article class="case" id="case-${esc(c.id)}">
-      <p class="eyebrow">Case study · ${esc(c.kind || c.tags[0])}</p>
-      <h3 class="case-title">${esc(c.title)}</h3>
-      <p class="case-sub">${esc(c.subtitle || c.summary)}</p>
-      ${cmp ? `<div class="compare">
-        <p class="cmp-title">${esc(cmp.title)}, drawn to scale</p>
-        ${bar(cmp.before, max, "before")}${bar(cmp.after, max, "after")}
-        <div class="cmp-foot"><strong>${esc(c.headlineMetric.value)}</strong><span>${esc(c.headlineMetric.label)}</span></div>
-      </div>` : ""}
+    <article class="case" id="case-${esc(c.id)}" role="tabpanel"${i === 0 ? "" : " hidden"}>
+      <div class="case-top">
+        <div>
+          <p class="label">Case study · ${esc(c.kind || c.tags[0])}</p>
+          <h3 class="case-title">${esc(c.title)}</h3>
+          <p class="case-sub">${esc(c.subtitle || c.summary)}</p>
+          ${cmp ? `<div class="compare">
+            <div class="cmp-bars">
+              <p class="cmp-title">${esc(cmp.title)}, drawn to scale</p>
+              ${bar(cmp.before, max, "before")}${bar(cmp.after, max, "after")}
+            </div>
+            <div class="cmp-big"><strong>${esc(c.headlineMetric.value)}</strong><span>${esc(c.headlineMetric.label)}</span></div>
+          </div>` : ""}
+        </div>
+        <div class="scope">
+          <div><span>My role</span><strong>${esc(c.role)}</strong></div>
+          ${c.collaborators ? `<div><span>Worked with</span><strong>${esc(c.collaborators)}</strong></div>` : ""}
+          <div><span>When</span><strong>${esc(c.company)} · ${esc(c.year)}</strong></div>
+        </div>
+      </div>
       <p class="case-tldr">${esc(c.tldr)}</p>
       <div class="case-cols">
         <div><p class="label">What I did</p>${list(did)}</div>
         <div><p class="label">Impact</p>${list(imp)}</div>
       </div>
-      <div class="scope">
-        <div><span>Role</span><strong>${esc(c.role)}</strong></div>
-        ${c.collaborators ? `<div><span>Worked with</span><strong>${esc(c.collaborators)}</strong></div>` : ""}
-        <div><span>When</span><strong>${esc(c.company)} · ${esc(c.year)}</strong></div>
-      </div>
       ${c.skills ? `<p class="label">PM skills in this project</p><div class="chips">${c.skills.map((s) => `<span class="chip">${esc(s)}</span>`).join("")}</div>` : ""}
       ${c.takeaway ? `<div class="takeaway"><span>The takeaway</span><p>${esc(c.takeaway)}</p></div>` : ""}
     </article>`;
   }).join(""));
+  document.querySelectorAll(".case-tab").forEach((tab) => tab.addEventListener("click", () => {
+    document.querySelectorAll(".case-tab").forEach((t) => { t.classList.toggle("active", t === tab); t.setAttribute("aria-selected", t === tab); });
+    document.querySelectorAll(".case").forEach((a) => { a.hidden = a.id !== "case-" + tab.dataset.case; });
+  }));
 
   // Who owns what
   set("owners", (P.owners || []).map((o, i) => `
@@ -115,8 +132,16 @@
   set("aboutText", P.about.map((t) => `<p>${esc(t)}</p>`).join(""));
   set("principles", P.principles.map((x, i) => `
     <div class="principle"><span>${i + 1}</span><div><strong>${esc(x.title)}</strong><p>${esc(x.body)}</p></div></div>`).join(""));
+  // Appreciation carousel: a verbatim quote gets quotation marks; a summary does not.
   set("testimonials", (P.testimonials || []).map((t) => `
-    <blockquote><p>“${esc(t.quote)}”${t.context ? ` <span class="muted">${esc(t.context)}</span>` : ""}</p><footer>— ${esc(t.name)}, <span class="muted">${esc(t.role)}</span></footer></blockquote>`).join(""));
+    <blockquote class="kudo">
+      <p>${t.quote ? `“${esc(t.quote)}”` : esc(t.text)}</p>
+      <footer><strong>${esc(t.name)}</strong><span>${esc(t.role)}</span></footer>
+    </blockquote>`).join(""));
+  const track = $("testimonials");
+  const slide = (dir) => track && track.scrollBy({ left: dir * (track.clientWidth * 0.8), behavior: "smooth" });
+  $("kudosPrev") && $("kudosPrev").addEventListener("click", () => slide(-1));
+  $("kudosNext") && $("kudosNext").addEventListener("click", () => slide(1));
 
   const contact = [`<a class="btn" href="mailto:${esc(p.email)}">Email me</a>`];
   if (p.links.linkedin) contact.push(`<a class="btn btn-ghost" href="${esc(p.links.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`);

@@ -63,10 +63,14 @@
 
     <!-- CASE STUDIES (inline) -->
     <section class="wrap section" id="work">
-      <div class="section-head">
-        <p class="eyebrow">Selected work</p>
-        <h2 id="workHeading">Four products, from problem to launch.</h2>
+      <div class="section-head split">
+        <div>
+          <p class="eyebrow">Selected work</p>
+          <h2 id="workHeading">Four products, from problem to launch.</h2>
+        </div>
+        <p class="muted">Pick a project to see the problem, my role and the outcome.</p>
       </div>
+      <div class="case-tabs" id="caseTabs" role="tablist"></div>
       <div class="cases" id="cases"></div>
     </section>
 
@@ -88,8 +92,6 @@
       <div class="two-col">
         <div class="journey" id="timeline"></div>
         <div>
-          <h3 class="sub">Education</h3>
-          <div id="education"></div>
           <h3 class="sub">Toolkit</h3>
           <div id="skills"></div>
         </div>
@@ -115,7 +117,16 @@
         <div id="aboutText" class="prose"></div>
         <div class="principles" id="principles"></div>
       </div>
-      <div class="testimonials" id="testimonials"></div>
+      <div class="kudos">
+        <div class="kudos-head">
+          <p class="label">Appreciation from colleagues</p>
+          <div class="kudos-nav">
+            <button class="icon-btn" id="kudosPrev" aria-label="Previous">←</button>
+            <button class="icon-btn" id="kudosNext" aria-label="Next">→</button>
+          </div>
+        </div>
+        <div class="kudos-track" id="testimonials"></div>
+      </div>
     </section>
 
     <!-- CONTACT -->
