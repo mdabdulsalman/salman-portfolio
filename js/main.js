@@ -41,8 +41,10 @@
     else nr.remove();
   }
 
-  set("impact", P.impact.map((m) => `
-    <div class="stat"><div class="stat-val">${esc(m.value)}</div><div class="stat-label">${esc(m.label)}</div></div>`).join(""));
+  set("impact", P.impact.map((m) => {
+    const inner = `<div class="stat-val">${esc(m.value)}</div><div class="stat-label">${esc(m.label)}${m.href ? " →" : ""}</div>`;
+    return m.href ? `<a class="stat stat-link" href="${esc(m.href)}">${inner}</a>` : `<div class="stat">${inner}</div>`;
+  }).join(""));
 
   // Case studies: tabs on top, one case shown at a time
   const bar = (row, max, cls) => `
@@ -60,7 +62,8 @@
     </button>`).join(""));
   set("cases", P.caseStudies.map((c, i) => {
     const cmp = c.compare, max = cmp ? Math.max(cmp.before.n, cmp.after.n) : 1;
-    const did = c.sections.find((s) => /did/i.test(s.heading)), imp = c.sections.find((s) => /impact/i.test(s.heading));
+    const [left, right] = c.sections;
+    const big = `<div class="cmp-big"><strong>${esc(c.headlineMetric.value)}</strong><span>${esc(c.headlineMetric.label)}</span></div>`;
     return `
     <article class="case" id="case-${esc(c.id)}" role="tabpanel"${i === 0 ? "" : " hidden"}>
       <div class="case-top">
@@ -73,19 +76,23 @@
               <p class="cmp-title">${esc(cmp.title)}, drawn to scale</p>
               ${bar(cmp.before, max, "before")}${bar(cmp.after, max, "after")}
             </div>
-            <div class="cmp-big"><strong>${esc(c.headlineMetric.value)}</strong><span>${esc(c.headlineMetric.label)}</span></div>
-          </div>` : ""}
+            ${big}
+          </div>` : `<div class="compare solo">${big}</div>`}
         </div>
         <div class="scope">
           <div><span>My role</span><strong>${esc(c.role)}</strong></div>
-          ${c.collaborators ? `<div><span>Worked with</span><strong>${esc(c.collaborators)}</strong></div>` : ""}
+          ${c.team ? `<div><span>Team</span><strong>${esc(c.team)}</strong></div>` : c.collaborators ? `<div><span>Worked with</span><strong>${esc(c.collaborators)}</strong></div>` : ""}
           <div><span>When</span><strong>${esc(c.company)} · ${esc(c.year)}</strong></div>
         </div>
       </div>
-      <p class="case-tldr">${esc(c.tldr)}</p>
+      <p class="case-tldr"><span class="label">The stakes</span>${esc(c.tldr)}</p>
+      ${c.decision ? `<div class="decision">
+        <div><p class="label">The call I made</p><p>${esc(c.decision.chose)}</p></div>
+        <div><p class="label">What I cut</p><p>${esc(c.decision.cut)}</p></div>
+      </div>` : ""}
       <div class="case-cols">
-        <div><p class="label">What I did</p>${list(did)}</div>
-        <div><p class="label">Impact</p>${list(imp)}</div>
+        <div><p class="label">${esc(left.heading)}</p>${list(left)}</div>
+        <div><p class="label">${esc(right.heading)}</p>${list(right)}</div>
       </div>
       ${c.skills ? `<p class="label">PM skills in this project</p><div class="chips">${c.skills.map((s) => `<span class="chip">${esc(s)}</span>`).join("")}</div>` : ""}
       ${c.takeaway ? `<div class="takeaway"><span>The takeaway</span><p>${esc(c.takeaway)}</p></div>` : ""}
