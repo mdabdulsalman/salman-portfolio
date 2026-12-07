@@ -8,7 +8,7 @@ window.PORTFOLIO = {
     name: "Salman Mohammed Abdul",
     initials: "SM",
     title: "Product Manager · AI agents & enterprise automation",
-    tagline: "Product Manager with six years shipping 0→1 AI and automation products at Tesla, Schneider Electric and Birlasoft. Specializing in enterprise workflow automation, system integrations, and AI agents, with proven impact on cost, speed and reliability.",
+    tagline: "Product Manager with 5+ years shipping 0→1 AI and automation products at Tesla, Schneider Electric and Birlasoft. Specializing in enterprise workflow automation, system integrations, and AI agents, with proven impact on cost, speed and reliability.",
     location: "Seattle, WA",
     email: "mdabdulsalman98@gmail.com",
     resume: "", // add "assets/resume.pdf" once the PDF is in the assets folder
