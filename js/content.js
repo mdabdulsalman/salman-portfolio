@@ -194,7 +194,7 @@ window.PORTFOLIO = {
   ],
 
   experience: [
-    { role: "Industrial Engineer, Product Management", org: "Tesla · Seattle, WA", dates: "Aug 2025 – Present", points: [
+    { role: "Product Manager", org: "Tesla · Seattle, WA", dates: "Aug 2025 – Present", points: [
       "Own a backlog of ~150 items; write requirements, prioritize with engineering and gate releases",
       "Led multi-site launches delivering $1.45M/yr in savings",
       "Built an AI support agent and internal analytics tools"
