@@ -26,9 +26,7 @@
   set("roles", (p.roles || [p.title]).map(esc).join(' <span class="sep">|</span> '));
   set("headline", (p.headline || [p.name]).map((l, i) => `<span class="${i ? "accent-line" : ""}">${esc(l)}</span>`).join(" "));
   set("tagline", esc(p.tagline));
-  set("facts", `
-    <div class="pill"><span class="dot"></span>${esc(p.status)}</div>
-    ${(p.facts || []).map((f) => `<div class="fact"><span>${esc(f.k)}</span><strong>${esc(f.v)}</strong></div>`).join("")}`);
+  set("status", `<span class="dot"></span>${esc(p.status)}`);
   const li = $("heroLinkedin");
   if (li) { if (p.links.linkedin) li.href = p.links.linkedin; else li.remove(); }
   // Resume buttons: PDF if set. Without one, hero hides it and nav falls back to LinkedIn.
@@ -102,6 +100,44 @@
     document.querySelectorAll(".case-tab").forEach((t) => { t.classList.toggle("active", t === tab); t.setAttribute("aria-selected", t === tab); });
     document.querySelectorAll(".case").forEach((a) => { a.hidden = a.id !== "case-" + tab.dataset.case; });
   }));
+
+  // Product area: vision → problem and users → themes (now / next / not doing) → metrics
+  const A = P.productArea;
+  if (A) set("area", `
+    <div class="section-head">
+      <p class="eyebrow">${esc(A.eyebrow)}</p>
+      <h2>${esc(A.vision)}</h2>
+    </div>
+    <div class="area-top">
+      <div>
+        <p class="area-problem">${esc(A.problem)}</p>
+        <p class="label">Who it serves</p>
+        <div class="chips">${A.users.map((u) => `<span class="chip">${esc(u)}</span>`).join("")}</div>
+      </div>
+      <div class="north-star">
+        <p class="label">North-star metric</p>
+        <strong>${esc(A.northStar.metric)}</strong>
+        <p>${esc(A.northStar.why)}</p>
+      </div>
+    </div>
+    <p class="label area-sub">Where it's going: three bets</p>
+    <div class="themes">${A.themes.map((t, i) => `
+      <div class="theme">
+        <span class="step-n">0${i + 1}</span>
+        <h4>${esc(t.name)}</h4>
+        <p class="theme-bet">${esc(t.bet)}</p>
+        <dl>
+          <dt>Now</dt><dd>${esc(t.now)}</dd>
+          <dt>Next</dt><dd>${esc(t.next)}</dd>
+          <dt>Not doing</dt><dd class="not">${esc(t.notDoing)}</dd>
+        </dl>
+      </div>`).join("")}
+    </div>
+    <p class="label area-sub">How I know it's working</p>
+    <div class="metric-row">
+      <div class="metric ns"><strong>${esc(A.northStar.metric)}</strong><span>North star</span></div>
+      ${A.metrics.map((m) => `<div class="metric"><strong>${esc(m.name)}</strong><span>${esc(m.feeds)}</span></div>`).join("")}
+    </div>`);
 
   // Journey
   set("timeline", P.experience.map((e, i) => `

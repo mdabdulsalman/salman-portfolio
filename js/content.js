@@ -7,8 +7,8 @@ window.PORTFOLIO = {
   person: {
     name: "Salman Mohammed Abdul",
     initials: "SM",
-    title: "Product Manager · Operations software, AI & automation",
-    tagline: "I lead operations software for a North American distribution network, and the AI that's starting to run it. Six years turning messy workflows into products people rely on.",
+    title: "Product Manager · AI agents & enterprise automation",
+    tagline: "Product Manager with six years shipping 0→1 AI and automation products at Tesla, Schneider Electric and Birlasoft. Specializing in enterprise workflow automation, system integrations, and AI agents, with proven impact on cost, speed and reliability.",
     location: "Seattle, WA",
     email: "mdabdulsalman98@gmail.com",
     resume: "", // add "assets/resume.pdf" once the PDF is in the assets folder
@@ -20,18 +20,13 @@ window.PORTFOLIO = {
     },
     status: "Open to Senior PM roles",
 
-    roles: ["Product Manager", "Operations software", "AI & automation"],
+    roles: ["Product Manager", "AI agents", "Enterprise automation", "Platform integrations"],
     headline: ["From messy workflows", "to shipped products."],
-    facts: [
-      { k: "Companies", v: "Tesla · Schneider Electric · Birlasoft" },
-      { k: "In product since", v: "2020" },
-      { k: "Location", v: "Seattle, WA" }
-    ]
   },
 
   impact: [
-    { value: "$13.85M", label: "Annual savings from launches I led", href: "#work" },
-    { value: "~1,400", label: "Support tickets a week triaged by an AI agent I built" },
+    { value: "$14.85M", label: "Annual savings from products I prioritized and launched", href: "#work" },
+    { value: "~1,400", label: "Tickets a week resolved by an AI agent I shipped from 0→1" },
     { value: "$2.3M", label: "Saved by a global platform I launched" },
     { value: "6+ yrs", label: "In product, across three companies" }
   ],
@@ -46,6 +41,44 @@ window.PORTFOLIO = {
     { title: "Gate the launch, protect the user", body: "Dry runs, soft launches and rollback plans. Go-live waits until testing passes." },
     { title: "Automate with a human in the loop", body: "AI handles the routine, escalates the rest, and earns trust one use case at a time." }
   ],
+
+  // "The product area I own": problem space, direction, roadmap themes, metrics.
+  productArea: {
+    eyebrow: "The product area I own",
+    vision: "A network where the system plans the work, and people handle the exceptions.",
+    problem: "I work on the software that moves every spare part through a North American distribution network: putting it away, keeping shelves stocked, counting it, packing it and getting it on the right truck. When it works, a repair waiting on a part gets that part on time. When it doesn't, people fill the gaps with spreadsheets and manual work.",
+    users: ["Warehouse associates and site leads", "Inventory control teams", "Transportation planners", "Support and engineering teams"],
+    northStar: { metric: "On-time shipping", why: "The one number every site, customer and team agrees on. Everything below feeds it." },
+    themes: [
+      {
+        name: "Plan before anything moves",
+        bet: "Shipments planned before picking starts, and trucks loaded in stop order.",
+        now: "Shipment planning live across the network",
+        next: "Load sequencing by stop (on the 2026 roadmap)",
+        notDoing: "Planning from the day's live orders, until the static plan is stable everywhere."
+      },
+      {
+        name: "Trust inventory without hand counts",
+        bet: "Robots and the system's own data confirm stock, so people only count what disagrees.",
+        now: "Robot counts live at three sites",
+        next: "Plan-based counting, targeting 30% faster counts and 99.5% accuracy",
+        notDoing: "Buying more hardware before the configuration we have is fully used."
+      },
+      {
+        name: "AI that maintains the system",
+        bet: "AI agents take over routine data upkeep and support fixes, with a person approving anything new.",
+        now: "AI support agent fixing ~65% of routine tickets (est.)",
+        next: "Agents for item classification, restocking rules and packing",
+        notDoing: "Agents taking actions nobody can audit or roll back."
+      }
+    ],
+    metrics: [
+      { name: "Labor hours per order line", feeds: "Plan before anything moves" },
+      { name: "Lines per shipment", feeds: "Plan before anything moves" },
+      { name: "Inventory accuracy", feeds: "Trust inventory without hand counts" },
+      { name: "Tickets resolved without a person", feeds: "AI that maintains the system" }
+    ]
+  },
 
   // Each case: stakes (tldr) → the call I made (decision) → what I drove → measured result.
   caseStudies: [
@@ -93,7 +126,7 @@ window.PORTFOLIO = {
       year: "2025–26",
       tags: ["Robotics", "Integration", "Data analysis"],
       summary: "Owned the integration that lets scanning robots replace manual inventory counts, and found that the coverage gap was configuration, not hardware.",
-      headlineMetric: { value: "19% → 37%", label: "count coverage from one configuration change" },
+      headlineMetric: { value: "$1.5M/yr", label: "cost savings from automated counts" },
       role: "Integration owner and business case",
       team: "Robotics vendor, engineering and inventory teams",
       kind: "Robotics integration",
@@ -111,11 +144,11 @@ window.PORTFOLIO = {
       sections: [
         { heading: "What I did", list: [
           "Specified how scan data flows in and when a location counts automatically",
-          "Built the business case and the SQL analysis behind the coverage gap",
+          "Built the business case, and the SQL analysis that found the coverage gap",
           "Launched at two sites, with a third already live"
         ]},
         { heading: "Impact", list: [
-          "$500K/yr business case for automated counting",
+          "$1.5M/yr in cost savings from automated counting",
           "A configuration fix that takes coverage from 19% to 37%"
         ]}
       ]
@@ -199,7 +232,7 @@ window.PORTFOLIO = {
   experience: [
     { role: "Product Manager", org: "Tesla · Seattle, WA", dates: "Aug 2025 – Present", points: [
       "Lead operations-software features for a North American distribution network; took over a departing PM's roadmap",
-      "Led launches delivering $13.85M/yr in savings",
+      "Led launches delivering $14.85M/yr in savings",
       "Run weekly launch updates for leadership; aligned packaging, quality, finance and regional teams on one chargeback rule",
       "Built an AI support agent handling ~1,400 tickets a week"
     ]},
