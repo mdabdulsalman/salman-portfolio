@@ -12,7 +12,8 @@ window.PORTFOLIO = {
     location: "Seattle, WA",
     email: "mdabdulsalman98@gmail.com",
     resume: "", // add "assets/resume.pdf" once the PDF is in the assets folder
-    photo: "",  // e.g. "assets/photo.jpg" — leave empty to show initials
+    photo: "assets/photo.png", // poster for the intro video
+    video: "",  // e.g. "assets/intro.mp4"; until set, the photo shows as a placeholder
     links: {
       linkedin: "https://www.linkedin.com/in/mdabdulsalman",
       github: "https://github.com/mdabdulsalman",

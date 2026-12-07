@@ -27,6 +27,13 @@
   set("headline", (p.headline || [p.name]).map((l, i) => `<span class="${i ? "accent-line" : ""}">${esc(l)}</span>`).join(" "));
   set("tagline", esc(p.tagline));
   set("status", `<span class="dot"></span>${esc(p.status)}`);
+  if ($("heroMedia")) {
+    if (p.video) {
+      set("heroMedia", `<video src="${esc(p.video)}"${p.photo ? ` poster="${esc(p.photo)}"` : ""} controls playsinline preload="metadata"></video>`);
+    } else if (p.photo) {
+      set("heroMedia", `<div class="media-ph"><img src="${esc(p.photo)}" alt="${esc(p.name)}" /><span class="play" aria-hidden="true">▶</span><span class="media-note">Intro video · coming soon</span></div>`);
+    } else $("heroMedia").remove();
+  }
   const li = $("heroLinkedin");
   if (li) { if (p.links.linkedin) li.href = p.links.linkedin; else li.remove(); }
   // Resume buttons: PDF if set. Without one, hero hides it and nav falls back to LinkedIn.
