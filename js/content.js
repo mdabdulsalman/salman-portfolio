@@ -28,7 +28,7 @@ window.PORTFOLIO = {
     { value: "$14.85M", label: "Annual savings from products I prioritized and launched", href: "#work" },
     { value: "~1,400", label: "Tickets a week resolved by an AI agent I shipped from 0→1" },
     { value: "$2.3M", label: "Saved by a global platform I launched" },
-    { value: "6+ yrs", label: "In product, across three companies" }
+    { value: "5+ years", label: "In product, across three companies" }
   ],
 
   about: [
@@ -221,7 +221,7 @@ window.PORTFOLIO = {
   ],
 
   projects: [
-    { title: "Rules engine rollout", desc: "Traced a 40% rule pass rate to bad supplier data, drove a fix of about 10,000 records, and reached 98.7% on day one.", tags: ["Root cause", "Rollout"], links: [] },
+    { title: "Rules engine rollout", desc: "Traced a 40% rule pass rate to bad supplier data, drove a fix of about 10,000 records, and reached 98.7% compliance at launch.", tags: ["Root cause", "Rollout"], links: [] },
     { title: "Saying no to a faster-looking trial", desc: "A new picking method gave 22% more lines per trip, but trips took 22% longer. I recommended a controlled trial instead of scaling it.", tags: ["Experiment", "Judgment"], links: [] },
     { title: "Re-slotting from user feedback", desc: "Replaced an untracked spreadsheet process with an approval-gated workflow, prioritized from site feedback.", tags: ["Discovery", "Requirements"], links: [] },
     { title: "Analytics module", desc: "Built and shipped a compliance view used in a network-wide review with site owners. Technicians asked for access.", tags: ["Analytics", "Built it myself"], links: [] },
@@ -237,14 +237,17 @@ window.PORTFOLIO = {
       "Built an AI support agent handling ~1,400 tickets a week"
     ]},
     { role: "Intern", org: "Tesla · Chicago, IL", dates: "Aug 2024 – May 2025", points: [
-      "Led a rules-engine rollout to 8+ sites with 98.7% day-one compliance"
+      "Led a rules-engine rollout to 8+ sites, with up to 98.7% compliance at launch"
     ]},
-    { role: "Consultant Specialist", org: "Birlasoft · India", dates: "Jan 2023 – Jul 2023", points: [
-      "Interviewed 40+ users and launched a mobile product in 4 months"
+    { role: "Product Consultant", org: "Birlasoft · India", dates: "Jan 2023 – Jul 2023", points: [
+      "Ran discovery with 40+ users at a manufacturing site and prioritized 20+ pain points across production, plant-to-warehouse flow and shipping",
+      "Launched a new mobile supply-chain product in 4 months with cross-functional teams, cutting pick, pack and load cycle times",
+      "Optimized enterprise-system integrations on assembly lines, reducing production lead time 9%"
     ]},
     { role: "Product Analyst", org: "Schneider Electric · India", dates: "Aug 2020 – Jan 2023", points: [
-      "Launched a global serial-tracking platform in 8 months, saving $2.3M",
-      "Named Best Engineer of the Year"
+      "Launched a global serial-tracking platform across North America and EMEA in 8 months: $2.3M saved, 80% better product visibility",
+      "Turned customer insights into $140K of new revenue; named Best Engineer of the Year",
+      "Shipped 85 ERP change requests in monthly agile sprints with 100% user acceptance and a 94% average satisfaction score"
     ]}
   ],
 
@@ -254,7 +257,7 @@ window.PORTFOLIO = {
 
   testimonials: [
     // Only Nischal's is a verbatim quote; the rest are summaries, so they show without quotation marks.
-    { quote: "Single-handedly drove the network-wide rollout", name: "Nischal Sai", role: "Sr. Supply Chain Manager · Tesla" },
+    { quote: "Single-handedly drove the network-wide rollout", context: "of a new rules engine.", name: "Nischal Sai", role: "Sr. Supply Chain Manager · Tesla" },
     { text: "Launched a new shipment-planning flow at a site without hurting its operating KPIs.", name: "Jacob Fowler", role: "General Manager, Service Distribution · Tesla" },
     { text: "Thanked as a key partner on several major e-commerce improvement projects, from scoping to rollout.", name: "Younes Bensouda", role: "Sr. Data Scientist · Tesla" },
     { text: "Recognized for flagging a critical failure during a new launch and rallying the team to resolve it.", name: "Sumit Arora", role: "Sr. Technical Project Manager · Tesla" },

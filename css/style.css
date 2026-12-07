@@ -71,7 +71,7 @@ p { margin: 0 0 1em; }
 .headline { font-size: clamp(2.2rem, 4.1vw, 3.6rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; margin: 0 0 24px; }
 .headline .accent-line { color: var(--accent); }
 @media (min-width: 901px) { .headline { white-space: nowrap; } }
-.lead { font-size: 1.22rem; max-width: 62ch; color: var(--muted); }
+.lead { font-size: 1.22rem; max-width: none; color: var(--muted); }
 .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; margin-right: 8px; box-shadow: 0 0 0 4px rgba(34,197,94,.18); }
 
 /* FACTS CARD */

@@ -167,7 +167,7 @@
   // Appreciation carousel: a verbatim quote gets quotation marks; a summary does not.
   set("testimonials", (P.testimonials || []).map((t) => `
     <blockquote class="kudo">
-      <p>${t.quote ? `“${esc(t.quote)}”` : esc(t.text)}</p>
+      <p>${t.quote ? `“${esc(t.quote)}”${t.context ? ` ${esc(t.context)}` : ""}` : esc(t.text)}</p>
       <footer><strong>${esc(t.name)}</strong><span>${esc(t.role)}</span></footer>
     </blockquote>`).join(""));
   const track = $("testimonials");
