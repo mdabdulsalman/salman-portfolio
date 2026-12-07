@@ -17,7 +17,7 @@ window.PORTFOLIO = {
       github: "https://github.com/mdabdulsalman",
       medium: ""
     },
-    status: "Open to Product Manager roles",
+    status: "Open to Senior PM roles",
 
     // Hero (new design)
     roles: ["Product Manager", "Technical PM", "AI & Automation", "Enterprise Software"],
@@ -204,10 +204,10 @@ window.PORTFOLIO = {
   testimonials: [
     // From the Recognition list in the master resume. Only Nischal's is a verbatim quote;
     // the rest are summaries, so they show without quotation marks.
-    { quote: "Single-handedly drove the network-wide rollout", name: "Nischal Sai", role: "Tesla · Nov 2025" },
-    { text: "Launched a new shipment-planning flow at a site without hurting its operating KPIs.", name: "Jacob Fowler", role: "Tesla · Dec 2025" },
-    { text: "Thanked as a key partner on several major e-commerce improvement projects, from scoping to rollout.", name: "Younes Bensouda", role: "Tesla · Nov 2025" },
-    { text: "Recognized for flagging a critical failure during a new launch and rallying the team to resolve it.", name: "Sumit Arora", role: "Tesla · Jun 2026" },
+    { quote: "Single-handedly drove the network-wide rollout", name: "Nischal Sai", role: "Sr. Supply Chain Manager · Tesla" },
+    { text: "Launched a new shipment-planning flow at a site without hurting its operating KPIs.", name: "Jacob Fowler", role: "General Manager, Service Distribution · Tesla" },
+    { text: "Thanked as a key partner on several major e-commerce improvement projects, from scoping to rollout.", name: "Younes Bensouda", role: "Sr. Data Scientist · Tesla" },
+    { text: "Recognized for flagging a critical failure during a new launch and rallying the team to resolve it.", name: "Sumit Arora", role: "Sr. Technical Project Manager · Tesla" },
     { text: "Named Best Engineer of the Year.", name: "Award", role: "Schneider Electric" }
   ]
 };

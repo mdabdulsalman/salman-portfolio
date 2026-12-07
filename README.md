@@ -2,7 +2,7 @@
 
 A fast, dependency-free portfolio for Product Managers. Plain HTML/CSS/JS, hosted free on GitHub Pages.
 
-Live site: https://mdabdulsalman.github.io/laughing-journey/
+Live site: https://mdabdulsalman.github.io/salman-portfolio/
 
 ## Structure
 
