@@ -224,32 +224,6 @@ window.PORTFOLIO = {
     { title: "AI packing recommendations", desc: "Standardized the box data behind AI packing recommendations and drove testing and rollout.", tags: ["AI", "Rollout"], links: [] }
   ],
 
-  experience: [
-    { role: "Product Manager", org: "Tesla · Seattle, WA", dates: "Aug 2025 – Present", points: [
-      "Lead operations-software features for a North American distribution network; took over a departing PM's roadmap",
-      "Led launches delivering $14.85M/yr in savings",
-      "Run weekly launch updates for leadership; aligned packaging, quality, finance and regional teams on one chargeback rule",
-      "Built an AI support agent handling ~1,400 tickets a week"
-    ]},
-    { role: "Intern", org: "Tesla · Chicago, IL", dates: "Aug 2024 – May 2025", points: [
-      "Led a rules-engine rollout to 8+ sites, with up to 98.7% compliance at launch"
-    ]},
-    { role: "Product Consultant", org: "Birlasoft · India", dates: "Jan 2023 – Jul 2023", points: [
-      "Ran discovery with 40+ users at a manufacturing site and prioritized 20+ pain points across production, plant-to-warehouse flow and shipping",
-      "Launched a new mobile supply-chain product in 4 months with cross-functional teams, cutting pick, pack and load cycle times",
-      "Optimized enterprise-system integrations on assembly lines, reducing production lead time 9%"
-    ]},
-    { role: "Product Analyst", org: "Schneider Electric · India", dates: "Aug 2020 – Jan 2023", points: [
-      "Launched a global serial-tracking platform across North America and EMEA in 8 months: $2.3M saved, 80% better product visibility",
-      "Turned customer insights into $140K of new revenue; named Best Engineer of the Year",
-      "Shipped 85 ERP change requests in monthly agile sprints with 100% user acceptance and a 94% average satisfaction score"
-    ]}
-  ],
-
-  skills: {
-    "Hands-on": ["SQL", "Python", "AI agents", "LLM prototyping", "APIs & integrations", "Dashboards"]
-  },
-
   testimonials: [
     // Only Nischal's is a verbatim quote; the rest are summaries, so they show without quotation marks.
     { quote: "Single-handedly drove the network-wide rollout", context: "of a new rules engine.", name: "Nischal Sai", role: "Sr. Supply Chain Manager · Tesla" },

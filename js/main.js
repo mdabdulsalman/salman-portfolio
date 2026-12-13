@@ -141,20 +141,6 @@
       </div>`).join("")}
     </div>`);
 
-  // Journey
-  set("timeline", P.experience.map((e, i) => `
-    <div class="j-item${i === 0 ? " now" : ""}">
-      <div class="j-dates">${esc(e.dates)}</div>
-      <div class="j-card">
-        <h4>${esc(e.role)}</h4>
-        <div class="muted small">${esc(e.org)}</div>
-        <ul>${e.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-      </div>
-    </div>`).join(""));
-
-  set("skills", Object.entries(P.skills).map(([k, v]) => `
-    <div class="skill-group"><div class="skill-k">${esc(k)}</div><div class="tags">${tags(v)}</div></div>`).join(""));
-
   set("projectGrid", P.projects.map((pr) => `
     <div class="card">
       <h4>${esc(pr.title)}</h4>
