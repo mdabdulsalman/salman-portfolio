@@ -163,13 +163,6 @@ a.stat-link:hover { background: var(--accent-soft); }
 .theme dt { font: 500 .7rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
 .theme dd { margin: 0; }
 .theme dd.not { color: var(--muted); }
-.metric-row { display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--surface); }
-.metric { padding: 18px 20px; border-right: 1px solid var(--line); }
-.metric:last-child { border-right: 0; }
-.metric strong { display: block; font-size: 1rem; }
-.metric span { font-size: .8rem; color: var(--muted); }
-.metric.ns { background: var(--accent-soft); }
-.metric.ns strong { color: var(--accent); }
 .case-cols ul, .j-card ul { margin: 0; padding-left: 18px; color: var(--muted); }
 .case-cols li { margin-bottom: 6px; }
 .scope { border: 1px solid var(--line); border-radius: 16px; background: var(--bg); }
@@ -262,8 +255,6 @@ a.stat-link:hover { background: var(--accent-soft); }
   .stat:nth-child(2) { border-right: 0; }
   .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
   .grid3, .case-cols, .case-top, .compare, .decision, .area-top, .themes { grid-template-columns: 1fr; }
-  .metric-row { grid-template-columns: 1fr 1fr; }
-  .metric { border-bottom: 1px solid var(--line); }
   .case-tabs { grid-template-columns: 1fr 1fr; }
   .cmp-big { border-left: 0; border-top: 1px solid var(--line); }
   .case { padding: 24px; }

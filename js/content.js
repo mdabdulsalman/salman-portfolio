@@ -72,12 +72,6 @@ window.PORTFOLIO = {
         next: "Agents for item classification, restocking rules and packing",
         notDoing: "Agents taking actions nobody can audit or roll back."
       }
-    ],
-    metrics: [
-      { name: "Labor hours per order line", feeds: "Plan before anything moves" },
-      { name: "Lines per shipment", feeds: "Plan before anything moves" },
-      { name: "Inventory accuracy", feeds: "Trust inventory without hand counts" },
-      { name: "Tickets resolved without a person", feeds: "AI that maintains the system" }
     ]
   },
 

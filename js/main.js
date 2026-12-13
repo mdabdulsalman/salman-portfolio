@@ -108,7 +108,7 @@
     document.querySelectorAll(".case").forEach((a) => { a.hidden = a.id !== "case-" + tab.dataset.case; });
   }));
 
-  // Product area: vision → problem and users → themes (now / next / not doing) → metrics
+  // Product area: vision → problem and users → themes (now / next / not doing)
   const A = P.productArea;
   if (A) set("area", `
     <div class="section-head">
@@ -139,11 +139,6 @@
           <dt>Not doing</dt><dd class="not">${esc(t.notDoing)}</dd>
         </dl>
       </div>`).join("")}
-    </div>
-    <p class="label area-sub">How I know it's working</p>
-    <div class="metric-row">
-      <div class="metric ns"><strong>${esc(A.northStar.metric)}</strong><span>North star</span></div>
-      ${A.metrics.map((m) => `<div class="metric"><strong>${esc(m.name)}</strong><span>${esc(m.feeds)}</span></div>`).join("")}
     </div>`);
 
   // Journey
