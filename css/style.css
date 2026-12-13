@@ -105,6 +105,7 @@ a.stat-link:hover { background: var(--accent-soft); }
 /* INLINE CASE STUDIES */
 .section-head.split { max-width: none; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
 .section-head.split > p { margin: 0 0 8px; }
+.section-head.work-head { max-width: none; margin-bottom: 24px; }
 
 /* case tabs */
 .case-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
