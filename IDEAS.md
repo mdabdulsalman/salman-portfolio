@@ -28,10 +28,11 @@ Ideas saved for later implementation on the portfolio site.
   - "What I believe" (`#about`): phrase each belief as a contrast against the common view.
   - Optional UI touch: a case-study progress indicator styled like the reel's step counter.
 
-- [ ] **Second Instagram reel: a portfolio shared in the reel** (saved 2026-12-30)
-  - Link: https://www.instagram.com/reel/DeIxiS4AvPJ/
-  - What it shows: _not captured yet. Instagram can't be reached from the cloud
-    session and a web search on the reel found nothing. Add a screenshot or the
-    caption, plus the portfolio's name/URL._
-  - Referenced portfolio: _TBD_
-  - What to borrow: _TBD_
+- [ ] **Second Instagram reel: "Build a portfolio like this and get hired"** (saved 2026-12-30)
+  - Link: https://www.instagram.com/reel/DeIxiS4AvPJ/ (by @the_prav_ai, posted Oct 5, ~5.3K likes)
+  - Caption: "Follow and comment 'link'. Build a portfolio like this and get hired #ai #portfolio"
+  - The portfolio itself is only shown in the video; its link is sent by DM to
+    people who comment "link". A web search found no public URL for it.
+  - Referenced portfolio: _TBD: comment "link" on the reel (or screenshot the
+    video) and paste the URL here._
+  - What to borrow: _TBD once the portfolio is found._
